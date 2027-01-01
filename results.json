@@ -1,0 +1,478 @@
+{
+  "scenario_1_approved": {
+    "audit": [
+      {
+        "actor": "supervisor",
+        "detail": "Synthetic solar irrigation brief",
+        "event": "job_started",
+        "step": 1
+      },
+      {
+        "actor": "supervisor",
+        "detail": "4 tasks: t1-research, t2-analysis, t3-review, t4-publish",
+        "event": "job_decomposed",
+        "step": 2
+      },
+      {
+        "actor": "supervisor",
+        "detail": "t1-research -> researcher",
+        "event": "task_routed",
+        "step": 3
+      },
+      {
+        "actor": "researcher",
+        "detail": "t1-research completed on attempt 1",
+        "event": "task_completed",
+        "step": 4
+      },
+      {
+        "actor": "supervisor",
+        "detail": "t2-analysis -> analyst",
+        "event": "task_routed",
+        "step": 5
+      },
+      {
+        "actor": "analyst",
+        "detail": "t2-analysis attempt 1 failed: analyst simulated transient failure on attempt 1",
+        "event": "task_retry",
+        "step": 6
+      },
+      {
+        "actor": "analyst",
+        "detail": "t2-analysis completed on attempt 2",
+        "event": "task_completed",
+        "step": 7
+      },
+      {
+        "actor": "supervisor",
+        "detail": "t3-review -> reviewer",
+        "event": "task_routed",
+        "step": 8
+      },
+      {
+        "actor": "reviewer",
+        "detail": "t3-review completed on attempt 1",
+        "event": "task_completed",
+        "step": 9
+      },
+      {
+        "actor": "human_gate",
+        "detail": "t4-publish (Publish the brief (flagged action))",
+        "event": "approval_granted",
+        "step": 10
+      },
+      {
+        "actor": "supervisor",
+        "detail": "t4-publish -> publisher",
+        "event": "task_routed",
+        "step": 11
+      },
+      {
+        "actor": "publisher",
+        "detail": "t4-publish completed on attempt 1",
+        "event": "task_completed",
+        "step": 12
+      },
+      {
+        "actor": "supervisor",
+        "detail": "completed=4 blocked=0 failed=0 skipped=0",
+        "event": "job_finished",
+        "step": 13
+      }
+    ],
+    "audit_events": 13,
+    "blocked": 0,
+    "completed": 4,
+    "failed": 0,
+    "memory": {
+      "analysis": {
+        "change_first_to_last": 10.5,
+        "count": 8,
+        "max": 22.5,
+        "mean": 16.6875,
+        "median": 16.5,
+        "min": 12.0,
+        "sum": 133.5
+      },
+      "publication": {
+        "channel": "internal-only",
+        "published": true,
+        "title": "Synthetic solar irrigation brief"
+      },
+      "research": {
+        "document_count": 3,
+        "top_terms": [
+          {
+            "count": 4,
+            "term": "solar"
+          },
+          {
+            "count": 4,
+            "term": "pumps"
+          },
+          {
+            "count": 3,
+            "term": "irrigation"
+          },
+          {
+            "count": 1,
+            "term": "lower"
+          },
+          {
+            "count": 1,
+            "term": "costs"
+          }
+        ],
+        "total_words": 44
+      },
+      "review": {
+        "checks": [
+          {
+            "key": "research",
+            "present": true
+          },
+          {
+            "key": "analysis",
+            "present": true
+          },
+          {
+            "key": "research_has_top_terms",
+            "present": true
+          },
+          {
+            "key": "analysis_has_positive_count",
+            "present": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    "memory_keys": [
+      "analysis",
+      "publication",
+      "research",
+      "review"
+    ],
+    "skipped": 0,
+    "tasks": [
+      {
+        "attempts": 1,
+        "error": null,
+        "kind": "research",
+        "output": {
+          "document_count": 3,
+          "top_terms": [
+            {
+              "count": 4,
+              "term": "solar"
+            },
+            {
+              "count": 4,
+              "term": "pumps"
+            },
+            {
+              "count": 3,
+              "term": "irrigation"
+            },
+            {
+              "count": 1,
+              "term": "lower"
+            },
+            {
+              "count": 1,
+              "term": "costs"
+            }
+          ],
+          "total_words": 44
+        },
+        "status": "completed",
+        "task_id": "t1-research"
+      },
+      {
+        "attempts": 2,
+        "error": null,
+        "kind": "analysis",
+        "output": {
+          "change_first_to_last": 10.5,
+          "count": 8,
+          "max": 22.5,
+          "mean": 16.6875,
+          "median": 16.5,
+          "min": 12.0,
+          "sum": 133.5
+        },
+        "status": "completed",
+        "task_id": "t2-analysis"
+      },
+      {
+        "attempts": 1,
+        "error": null,
+        "kind": "review",
+        "output": {
+          "checks": [
+            {
+              "key": "research",
+              "present": true
+            },
+            {
+              "key": "analysis",
+              "present": true
+            },
+            {
+              "key": "research_has_top_terms",
+              "present": true
+            },
+            {
+              "key": "analysis_has_positive_count",
+              "present": true
+            }
+          ],
+          "passed": true
+        },
+        "status": "completed",
+        "task_id": "t3-review"
+      },
+      {
+        "attempts": 1,
+        "error": null,
+        "kind": "publish",
+        "output": {
+          "channel": "internal-only",
+          "published": true,
+          "title": "Synthetic solar irrigation brief"
+        },
+        "status": "completed",
+        "task_id": "t4-publish"
+      }
+    ],
+    "title": "Synthetic solar irrigation brief",
+    "total_attempts": 5
+  },
+  "scenario_2_denied": {
+    "audit": [
+      {
+        "actor": "supervisor",
+        "detail": "Synthetic solar irrigation brief",
+        "event": "job_started",
+        "step": 1
+      },
+      {
+        "actor": "supervisor",
+        "detail": "4 tasks: t1-research, t2-analysis, t3-review, t4-publish",
+        "event": "job_decomposed",
+        "step": 2
+      },
+      {
+        "actor": "supervisor",
+        "detail": "t1-research -> researcher",
+        "event": "task_routed",
+        "step": 3
+      },
+      {
+        "actor": "researcher",
+        "detail": "t1-research completed on attempt 1",
+        "event": "task_completed",
+        "step": 4
+      },
+      {
+        "actor": "supervisor",
+        "detail": "t2-analysis -> analyst",
+        "event": "task_routed",
+        "step": 5
+      },
+      {
+        "actor": "analyst",
+        "detail": "t2-analysis attempt 1 failed: analyst simulated transient failure on attempt 1",
+        "event": "task_retry",
+        "step": 6
+      },
+      {
+        "actor": "analyst",
+        "detail": "t2-analysis completed on attempt 2",
+        "event": "task_completed",
+        "step": 7
+      },
+      {
+        "actor": "supervisor",
+        "detail": "t3-review -> reviewer",
+        "event": "task_routed",
+        "step": 8
+      },
+      {
+        "actor": "reviewer",
+        "detail": "t3-review completed on attempt 1",
+        "event": "task_completed",
+        "step": 9
+      },
+      {
+        "actor": "human_gate",
+        "detail": "t4-publish (Publish the brief (flagged action))",
+        "event": "approval_denied",
+        "step": 10
+      },
+      {
+        "actor": "supervisor",
+        "detail": "completed=3 blocked=1 failed=0 skipped=0",
+        "event": "job_finished",
+        "step": 11
+      }
+    ],
+    "audit_events": 11,
+    "blocked": 1,
+    "completed": 3,
+    "failed": 0,
+    "memory": {
+      "analysis": {
+        "change_first_to_last": 10.5,
+        "count": 8,
+        "max": 22.5,
+        "mean": 16.6875,
+        "median": 16.5,
+        "min": 12.0,
+        "sum": 133.5
+      },
+      "research": {
+        "document_count": 3,
+        "top_terms": [
+          {
+            "count": 4,
+            "term": "solar"
+          },
+          {
+            "count": 4,
+            "term": "pumps"
+          },
+          {
+            "count": 3,
+            "term": "irrigation"
+          },
+          {
+            "count": 1,
+            "term": "lower"
+          },
+          {
+            "count": 1,
+            "term": "costs"
+          }
+        ],
+        "total_words": 44
+      },
+      "review": {
+        "checks": [
+          {
+            "key": "research",
+            "present": true
+          },
+          {
+            "key": "analysis",
+            "present": true
+          },
+          {
+            "key": "research_has_top_terms",
+            "present": true
+          },
+          {
+            "key": "analysis_has_positive_count",
+            "present": true
+          }
+        ],
+        "passed": true
+      }
+    },
+    "memory_keys": [
+      "analysis",
+      "research",
+      "review"
+    ],
+    "skipped": 0,
+    "tasks": [
+      {
+        "attempts": 1,
+        "error": null,
+        "kind": "research",
+        "output": {
+          "document_count": 3,
+          "top_terms": [
+            {
+              "count": 4,
+              "term": "solar"
+            },
+            {
+              "count": 4,
+              "term": "pumps"
+            },
+            {
+              "count": 3,
+              "term": "irrigation"
+            },
+            {
+              "count": 1,
+              "term": "lower"
+            },
+            {
+              "count": 1,
+              "term": "costs"
+            }
+          ],
+          "total_words": 44
+        },
+        "status": "completed",
+        "task_id": "t1-research"
+      },
+      {
+        "attempts": 2,
+        "error": null,
+        "kind": "analysis",
+        "output": {
+          "change_first_to_last": 10.5,
+          "count": 8,
+          "max": 22.5,
+          "mean": 16.6875,
+          "median": 16.5,
+          "min": 12.0,
+          "sum": 133.5
+        },
+        "status": "completed",
+        "task_id": "t2-analysis"
+      },
+      {
+        "attempts": 1,
+        "error": null,
+        "kind": "review",
+        "output": {
+          "checks": [
+            {
+              "key": "research",
+              "present": true
+            },
+            {
+              "key": "analysis",
+              "present": true
+            },
+            {
+              "key": "research_has_top_terms",
+              "present": true
+            },
+            {
+              "key": "analysis_has_positive_count",
+              "present": true
+            }
+          ],
+          "passed": true
+        },
+        "status": "completed",
+        "task_id": "t3-review"
+      },
+      {
+        "attempts": 0,
+        "error": null,
+        "kind": "publish",
+        "output": null,
+        "status": "blocked",
+        "task_id": "t4-publish"
+      }
+    ],
+    "title": "Synthetic solar irrigation brief",
+    "total_attempts": 4
+  }
+}

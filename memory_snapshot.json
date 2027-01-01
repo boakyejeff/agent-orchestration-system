@@ -1,0 +1,63 @@
+{
+  "analysis": {
+    "change_first_to_last": 10.5,
+    "count": 8,
+    "max": 22.5,
+    "mean": 16.6875,
+    "median": 16.5,
+    "min": 12.0,
+    "sum": 133.5
+  },
+  "publication": {
+    "channel": "internal-only",
+    "published": true,
+    "title": "Synthetic solar irrigation brief"
+  },
+  "research": {
+    "document_count": 3,
+    "top_terms": [
+      {
+        "count": 4,
+        "term": "solar"
+      },
+      {
+        "count": 4,
+        "term": "pumps"
+      },
+      {
+        "count": 3,
+        "term": "irrigation"
+      },
+      {
+        "count": 1,
+        "term": "lower"
+      },
+      {
+        "count": 1,
+        "term": "costs"
+      }
+    ],
+    "total_words": 44
+  },
+  "review": {
+    "checks": [
+      {
+        "key": "research",
+        "present": true
+      },
+      {
+        "key": "analysis",
+        "present": true
+      },
+      {
+        "key": "research_has_top_terms",
+        "present": true
+      },
+      {
+        "key": "analysis_has_positive_count",
+        "present": true
+      }
+    ],
+    "passed": true
+  }
+}
